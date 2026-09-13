@@ -49,7 +49,12 @@ public partial class TerminalHostControl : UserControl, IDisposable
     {
         try
         {
-            await WebView.EnsureCoreWebView2Async();
+            // Shared environment (see App.GetWebView2EnvironmentAsync) pinned to a
+            // fixed LocalAppData folder: WebView2 otherwise defaults to a folder next
+            // to the .exe, which fails outright when that location isn't reliably
+            // writable (e.g. running straight out of a synced OneDrive folder).
+            var environment = await App.GetWebView2EnvironmentAsync();
+            await WebView.EnsureCoreWebView2Async(environment);
         }
         catch (Exception ex)
         {
