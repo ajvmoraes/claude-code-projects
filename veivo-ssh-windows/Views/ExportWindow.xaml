@@ -1,0 +1,34 @@
+<Window x:Class="VeivoSSH.Views.ExportWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Exportar" Height="320" Width="420"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Exportar configurações" FontSize="18" FontWeight="Bold" Margin="0,0,0,12"/>
+
+        <StackPanel Grid.Row="1">
+            <TextBlock x:Name="SummaryText" TextWrapping="Wrap" Foreground="Gray" Margin="0,0,0,12"/>
+            <CheckBox x:Name="IncludePasswordsCheck" Content="Incluir senhas salvas (criptografadas)" Checked="OnIncludePasswordsChanged" Unchecked="OnIncludePasswordsChanged"/>
+
+            <StackPanel x:Name="PassphrasePanel" Visibility="Collapsed" Margin="0,8,0,0">
+                <TextBlock Text="Senha de proteção do backup" Margin="0,0,0,2"/>
+                <PasswordBox x:Name="PassphraseBox" Margin="0,0,0,8"/>
+                <TextBlock Text="Confirmar senha" Margin="0,0,0,2"/>
+                <PasswordBox x:Name="ConfirmPassphraseBox"/>
+            </StackPanel>
+
+            <TextBlock x:Name="ErrorText" Foreground="Red" FontSize="11" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Fechar" Padding="16,6" Margin="0,0,8,0" Click="OnClose"/>
+            <Button x:Name="ExportButton" Content="Exportar…" Padding="16,6" IsDefault="True" Click="OnExport"/>
+        </StackPanel>
+    </Grid>
+</Window>
